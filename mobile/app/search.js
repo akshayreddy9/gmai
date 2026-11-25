@@ -3,7 +3,7 @@ import { FlatList, Pressable, ScrollView, View } from 'react-native';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Text, TextInput } from '../components/Text';
-import { IconBtn, Sheet, MenuItem, Spinner, Sym } from '../components/ui';
+import { IconBtn, Sheet, MenuItem, Spinner, Spark, Sym } from '../components/ui';
 import { ThreadRow } from '../components/mail';
 import { VIEW_TITLES } from '../components/Drawer';
 import { api, get } from '../lib/api';
@@ -58,7 +58,7 @@ export default function Search() {
         <View style={{ flex: 1, height: z(48), borderRadius: z(24), backgroundColor: '#fff', flexDirection: 'row', alignItems: 'center', paddingHorizontal: z(16) }}>
           <TextInput value={q} onChangeText={setQ} autoFocus placeholder="Search in mail" placeholderTextColor={C.muted} returnKeyType="search"
             style={{ flex: 1, fontSize: 17, color: C.text, outlineStyle: 'none' }} />
-          {q ? <Pressable hitSlop={8} onPress={() => setQ('')}><Sym name="close" size={22} color={C.muted} /></Pressable> : <Sym name="auto_awesome" fill size={22} color={C.text} />}
+          {q ? <Pressable hitSlop={8} onPress={() => setQ('')}><Sym name="close" size={22} color={C.muted} /></Pressable> : <Spark size={22} color={C.text} dot={false} />}
         </View>
       </View>
       {showFilters && (

@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import Svg, { Path } from 'react-native-svg';
 import { ActivityIndicator, Animated, Image, Linking, Modal, Pressable, View } from 'react-native';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -15,6 +16,8 @@ export const goBack = () => (router.canGoBack() ? router.back() : router.replace
 // Round avatar: photo, or a coloured circle with the first letter.
 export function Avatar({ name, color, photo, size = 40, ring, style }) {
   const d = z(size);
+  // Grey senders get the generic person silhouette, as in the reference inbox.
+  if (!photo && !ring && /^#(9e9e9e|9aa0a6)$/i.test(color || '')) return <View style={style}><PersonIcon size={size} /></View>;
   const inner = photo
     ? <Image source={{ uri: photo }} style={{ width: d, height: d, borderRadius: d / 2 }} />
     : (
@@ -160,4 +163,17 @@ export function FileIcon({ type = '', name = '', size = 18 }) {
     return <View style={{ backgroundColor: color, borderRadius: z(2), paddingHorizontal: z(2), height: z(size * 0.8), justifyContent: 'center' }}><Text style={{ color: '#fff', fontSize: size * 0.42, fontWeight: '700' }}>{label}</Text></View>;
   }
   return <Sym name={img ? 'image' : doc ? 'description' : 'draft'} fill size={size} color={color} />;
+}
+
+// Solid four-point sparkle with a small blue dot (the assistant button in the search bar).
+export function Spark({ size = 22, color = C.text, dot = true }) {
+  const s = z(size);
+  return (
+    <View style={{ width: s, height: s }}>
+      <Svg width={s} height={s} viewBox="0 0 24 24">
+        <Path d="M12 1.5C12.6 7 17 11.4 22.5 12 17 12.6 12.6 17 12 22.5 11.4 17 7 12.6 1.5 12 7 11.4 11.4 7 12 1.5Z" fill={color} />
+      </Svg>
+      {dot && <View style={{ position: 'absolute', top: -z(2), right: -z(3), width: z(6), height: z(6), borderRadius: z(3), backgroundColor: '#0B57D0' }} />}
+    </View>
+  );
 }

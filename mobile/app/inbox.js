@@ -3,7 +3,7 @@ import { Animated, BackHandler, FlatList, Pressable, RefreshControl, View } from
 import { router, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Text } from '../components/Text';
-import { Avatar, IconBtn, Spinner, Sym } from '../components/ui';
+import { Avatar, IconBtn, Spinner, Spark, Sym } from '../components/ui';
 import { CategoryRow, ThreadRow } from '../components/mail';
 import { BottomBar, Drawer, VIEW_TITLES } from '../components/Drawer';
 import { api, del, get, post } from '../lib/api';
@@ -125,7 +125,7 @@ export default function Inbox() {
           <IconBtn name="menu" color={C.text} onPress={() => setDrawer(true)} />
           <Pressable onPress={() => router.push('/search')} style={{ flex: 1, height: z(48), borderRadius: z(24), backgroundColor: '#fff', flexDirection: 'row', alignItems: 'center', paddingHorizontal: z(18) }}>
             <Text style={{ flex: 1, fontSize: 17, color: C.muted, textAlign: 'center', marginLeft: z(20) }}>{settings?.searchHint || 'Ask Gmai'}</Text>
-            <Sym name="auto_awesome" fill size={22} color={C.text} />
+            <Spark size={22} color={C.text} />
           </Pressable>
           <Pressable onPress={() => router.push('/accounts')} style={{ marginLeft: z(6), marginRight: z(4) }}>
             <Avatar name={account.name} color={account.color} photo={account.photo} size={34} ring />
