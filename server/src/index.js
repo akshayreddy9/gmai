@@ -63,7 +63,7 @@ const publicBox = (m) => ({ id: m.id, name: m.name, email: m.email, color: m.col
 const clientSettings = () => {
   const s = D().settings;
   return { appName: s.appName, domain: s.domain, maintenanceMode: s.maintenanceMode, maintenanceMessage: s.maintenanceMessage, announcement: s.announcement,
-    allowSignup: s.allowSignup, maxAttachmentMB: s.maxAttachmentMB, appVersion: s.appVersion, searchHint: s.searchHint, features: s.features, appIcon: s.appIcon || '' };
+    allowSignup: s.allowSignup, maxAttachmentMB: s.maxAttachmentMB, appVersion: s.appVersion, searchHint: s.searchHint, features: s.features, appIcon: s.appIcon || '', splashLogo: s.splashLogo || '', splashBg: s.splashBg || '#FFFFFF', splashText: s.splashText || '' };
 };
 const pushSettings = () => io.emit('settings', clientSettings());
 
@@ -514,7 +514,7 @@ app.get('/api/admin/settings', adminRoute(() => ({ settings: D().settings })));
 app.put('/api/admin/settings', adminRoute((req, admin) => {
   const s = D().settings;
   const b = req.body;
-  ['appName', 'maintenanceMessage', 'announcement', 'appVersion', 'searchHint', 'appIcon'].forEach((k) => { if (b[k] !== undefined) s[k] = String(b[k]); });
+  ['appName', 'maintenanceMessage', 'announcement', 'appVersion', 'searchHint', 'appIcon', 'splashLogo', 'splashBg', 'splashText'].forEach((k) => { if (b[k] !== undefined) s[k] = String(b[k]); });
   if (b.domain !== undefined && /^[a-z0-9.-]+\.[a-z]{2,}$/.test(norm(b.domain))) s.domain = norm(b.domain);
   if (b.maxAttachmentMB !== undefined) s.maxAttachmentMB = Math.max(1, Math.min(8, Number(b.maxAttachmentMB) || 2));
   ['maintenanceMode', 'allowSignup'].forEach((k) => { if (b[k] !== undefined) s[k] = !!b[k]; });

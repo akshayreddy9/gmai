@@ -9,11 +9,17 @@ const ACTIVE_KEY = 'gm_active';
 
 // App state: every account signed in on this device (like Gmail's account switcher),
 // the active one, server settings, unread counts, a snackbar and live mail events.
+// Last admin settings seen, so the splash shows the admin's logo before the server answers.
+const SETTINGS_CACHE = 'app_settings_cache';
+
 export function AppProvider({ children }) {
   const [booted, setBooted] = useState(false);
   const [sessions, setSessions] = useState([]);
   const [activeEmail, setActiveEmail] = useState(null);
   const [settings, setSettings] = useState(null);
+  const [settingsReady, setSettingsReady] = useState(false);
+  // Keep a copy of the admin settings on the phone (splash logo, colours, names).
+  useEffect(() => { if (settings) AsyncStorage.setItem(SETTINGS_CACHE, JSON.stringify(settings)).catch(() => {}); }, [settings]);
   const [counts, setCounts] = useState(null);
   const [tick, setTick] = useState(0);
   const [snack, setSnack] = useState(null);
@@ -43,6 +49,8 @@ export function AppProvider({ children }) {
   useEffect(() => {
     (async () => {
       await initApi();
+      try { const c = JSON.parse((await AsyncStorage.getItem(SETTINGS_CACHE)) || 'null'); if (c) setSettings((s) => s || c); } catch {}
+      setSettingsReady(true);
       try { const c = await get('/config'); setSettings(c.settings); } catch {}
       let list = [];
       try { list = JSON.parse((await AsyncStorage.getItem(SESSIONS_KEY)) || '[]'); } catch {}
@@ -135,7 +143,7 @@ export function AppProvider({ children }) {
   }, [sessions, activeEmail]);
 
   const value = {
-    booted, sessions, account, activeToken: active?.token, settings, counts, setCounts, tick, bump: () => setTick((t) => t + 1),
+    booted, settingsReady, sessions, account, activeToken: active?.token, settings, counts, setCounts, tick, bump: () => setTick((t) => t + 1),
     snack, toast, hideSnack: () => setSnack(null), blocked, setBlocked,
     signIn, switchTo, signOut, refreshCounts, updateAccount,
   };

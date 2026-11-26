@@ -288,6 +288,9 @@ PAGES.settings = async (page) => {
     { name: 'announcement', label: 'Announcement banner (empty = hidden)', type: 'textarea', value: s.announcement, span2: true },
     { name: 'maintenanceMessage', label: 'Maintenance message', type: 'textarea', value: s.maintenanceMessage, span2: true },
     { name: 'appIcon', label: 'App logo (optional)', type: 'image', value: s.appIcon || '', span2: true },
+    { name: 'splashLogo', label: 'Splash screen logo (shown when the app opens; empty = normal splash)', type: 'image', max: 512, value: s.splashLogo || '', span2: true },
+    { name: 'splashBg', label: 'Splash background colour', type: 'color', value: s.splashBg || '#FFFFFF' },
+    { name: 'splashText', label: 'Splash text under the logo (empty = none)', value: s.splashText || '' },
   ];
   page.innerHTML = `<div class="grid two">
     <div class="card"><h3>Branding & text</h3><form id="sf" class="form-grid">${fields.map(fieldHtml).join('')}<div class="span2" style="text-align:right"><button class="btn primary">Save</button></div></form></div>
